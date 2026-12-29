@@ -7,7 +7,7 @@ import { VOICES, LANG_IDS, type LiveEvent } from '@callmate/shared';
 import { buildApp, type BuildOptions } from '../src/app';
 import { MockTelephony } from '../src/providers/mock/telephony';
 import type { TelephonyProvider, TelephonySession } from '../src/providers/types';
-import { seedConfig } from '../prisma/seed';
+import { seedConfig } from '../prisma/seed-config';
 
 export const prisma = new PrismaClient();
 

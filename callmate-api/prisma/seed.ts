@@ -1,5 +1,7 @@
 /**
- * Idempotent demo seed: wipes every table and recreates the prototype's world (pnpm db:seed).
+ * Demo seed for local development: wipes every table and recreates the prototype's world (pnpm db:seed).
+ * Refuses to run in production. To set up a real deployment, use `pnpm db:init` (prisma/init.ts), which
+ * deletes nothing and creates no demo accounts.
  *
  * Day anchoring: the prototype's "Today" calls are at 3:05 PM, 1:40 PM, 11:05 AM and 6:52 AM. When seeding
  * after 3:05 PM IST they land on today; earlier than that the whole data set (calls and spam blocks) moves
@@ -8,26 +10,30 @@
 import { randomBytes } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { PrismaClient } from '@prisma/client';
-import { DEFAULT_OPENINGS, LANGUAGES, LANG_IDS, VOICES, formatPhone, maskPhone, renderOpening, type LangId } from '@callmate/shared';
+import { formatPhone, maskPhone, renderOpening, type LangId } from '@callmate/shared';
 import { hashPassword } from '../src/lib/password';
 import { planHash } from '../src/lib/plan-hash';
 import { atIst, DAY_MS, istDayStart } from '../src/lib/time';
+import { seedConfig } from './seed-config';
 import {
-  DEMO_BUSINESS_PROFILE, DEMO_CALLS, DEMO_CONTACTS, DEMO_FEED_ITEMS, DEMO_MEMORIES, DEMO_PLAYBOOKS,
-  DEMO_SETTINGS, DEMO_USER, FILLER, OTHER_USERS, SILENT_BLOCKS, SPAM_REGISTRY, type DemoContactKey,
+  DEMO_BUSINESS_PROFILE, DEMO_CALLS, DEMO_CONTACTS, DEMO_FEED_ITEMS, DEMO_MEMORIES,
+  DEMO_SETTINGS, DEMO_USER, FILLER, OTHER_USERS, SILENT_BLOCKS, type DemoContactKey,
 } from './seed-data';
+
+export { seedConfig };
 
 export const ADMIN_EMAIL = 'admin@callmate.local';
 /**
- * Starting password for the seeded admin. Set ADMIN_SEED_PASSWORD in .env to choose your own; the default is a
- * well-known local-dev value. Reseeding resets it; change it afterwards from the admin console (top bar → Change password).
+ * Starting password for the demo admin. The default is a publicly known local-dev value: it is fine on your
+ * own machine and must never be used on a server.
  */
 export const ADMIN_PASSWORD = process.env.ADMIN_SEED_PASSWORD || 'callmate-admin-dev';
-if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_SEED_PASSWORD) {
-  throw new Error('Set ADMIN_SEED_PASSWORD before seeding in production; the default is public');
+// This seed deletes everything and creates accounts whose logins are published in the README, so it must
+// never touch a real deployment. Set up a server with `pnpm db:init` instead.
+if (process.env.NODE_ENV === 'production') {
+  throw new Error('pnpm db:seed is for local development only: it deletes all data and creates demo accounts with publicly known logins. Use pnpm db:init to set up a server.');
 }
 if (ADMIN_PASSWORD.length < 12) throw new Error('ADMIN_SEED_PASSWORD must be at least 12 characters');
-const OUTBOUND_LANGS: LangId[] = ['en', 'ta', 'hi'];
 
 export interface SeedOptions { now?: Date; anchor?: 'auto' | 'today' | 'yesterday' }
 
@@ -61,35 +67,6 @@ async function wipe(prisma: PrismaClient) {
   await prisma.playbook.deleteMany();
   await prisma.admin.deleteMany();
   await prisma.user.deleteMany(); // cascades settings, contacts, memories, callbacks, businessProfile, feedItems, calls, tasks, blocks, reports, events
-}
-
-/** Templates, voices, languages, playbooks and the spam registry. */
-export async function seedConfig(prisma: PrismaClient) {
-  await prisma.template.createMany({
-    data: LANG_IDS.map(language => ({
-      language, region: 'IN', disclosure: DEFAULT_OPENINGS[language].disclosure,
-      recordingNotice: DEFAULT_OPENINGS[language].recordingNotice, translation: DEFAULT_OPENINGS[language].translation ?? null, version: 1,
-    })),
-  });
-  await prisma.voiceConfig.createMany({ data: VOICES.map(v => ({ id: v.id, name: v.name, desc: v.desc, enabled: true, languages: [...LANG_IDS] })) });
-  await prisma.languageConfig.createMany({ data: LANGUAGES.map(l => ({ id: l.id, native: l.native, name: l.name, enabled: true, outboundEnabled: OUTBOUND_LANGS.includes(l.id) })) });
-  await prisma.spamNumber.createMany({ data: SPAM_REGISTRY.map(s => ({ ...s, status: 'ACTIVE' as const })) });
-  await prisma.playbook.createMany({
-    data: DEMO_PLAYBOOKS.map(p => ({
-      slug: p.slug,
-      title: p.title,
-      category: p.category,
-      description: p.description,
-      goalTemplate: p.goalTemplate,
-      defaultPlan: p.defaultPlan,
-      suggestedCategory: p.suggestedCategory,
-      defaultLanguage: p.defaultLanguage,
-      badge: p.badge,
-      active: true,
-      sortOrder: p.sortOrder,
-      usageCount: p.usageCount,
-    })),
-  });
 }
 
 async function seedDemoUser(prisma: PrismaClient, anchor: Date, now: Date) {
