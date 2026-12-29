@@ -11,7 +11,9 @@ Callmate runs locally with no accounts or keys. Add only the parts you need.
 | Real phone calls | [Voice AI and phone lines](#voice-ai-and-phone-lines) |
 | Your own app in a store | [Ship your own app](#ship-your-own-app) |
 
-API settings go in `callmate-api/.env` and app settings in `callmate-app/.env`. Copy each from the `.env.example` beside it. Both are ignored by git; keep them that way. Restart after a change.
+API settings go in `callmate-api/.env` and app settings in `callmate-app/.env`. Copy each from the `.env.example` beside it, which explains every setting in place. Both are ignored by git; keep them that way. Restart after a change.
+
+Every account below is your own. Callmate runs no hosted service: the only servers it talks to are the vendors you configure here, and your own database.
 
 ## API settings
 
@@ -25,8 +27,10 @@ API settings go in `callmate-api/.env` and app settings in `callmate-app/.env`. 
 | `PUBLIC_API_URL` | none | The API's public HTTPS address. Phone vendors call it |
 | `MOCK_SPEED` | `1` | Speed of scripted calls. `0.01` is nearly instant |
 | `OTP_DEMO_CODE`, `OTP_DEMO_PHONES` | `123456`, none | A fixed sign-in code. In production it works only for the phones listed, for example for app-store reviewers |
-| `ADMIN_SEED_PASSWORD` | `callmate-admin-dev` | First admin password, 12+ characters. Required to seed in production |
+| `ADMIN_EMAIL`, `ADMIN_SEED_PASSWORD` | none | Your first admin account, read only by `pnpm db:init`. The password needs 12+ characters; remove it once the account exists |
 | `SEED_ANCHOR` | `auto` | Puts the demo calls on `today` or `yesterday` |
+
+**Two ways to prepare a database.** `pnpm db:init` is for a real deployment: your admin account and the app's own configuration, nothing else. `pnpm db:seed` is the local demo: it deletes everything and recreates the prototype's users and calls, and refuses to run in production.
 
 Create each secret with:
 

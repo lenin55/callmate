@@ -16,6 +16,7 @@
     "web:app": "pnpm --filter @callmate/app web",
     "android": "pnpm --filter @callmate/app android",
     "db:setup": "pnpm --filter @callmate/api db:setup",
+    "db:init": "pnpm --filter @callmate/api db:init",
     "db:seed": "pnpm --filter @callmate/api db:seed",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --workspace-concurrency=1 --if-present test",

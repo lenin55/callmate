@@ -4,7 +4,7 @@ Callmate handles phone calls, contacts and transcripts, so reports are very welc
 
 **Please don't open a public issue for a vulnerability.** Use [private reporting](https://github.com/lenin55/callmate/security/advisories/new) and include what is affected, how to reproduce it and what an attacker gains. Use test accounts and your own phone numbers, never someone else's data.
 
-Fixes go to the latest version on `main`; there are no older supported releases yet.
+Fixes go to the latest version on `main`; there are no older supported releases yet. Every Callmate install is run by whoever installed it, so a fix reaches people only when they update.
 
 **Especially interested in:**
 

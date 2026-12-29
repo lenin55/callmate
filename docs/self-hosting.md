@@ -19,21 +19,22 @@ Edit `callmate-api/.env`:
 - `DATABASE_URL` for your database
 - `JWT_SECRET` and `ADMIN_JWT_SECRET`, each from `openssl rand -hex 32`
 - `CORS_ORIGINS` and `PUBLIC_API_URL` with your HTTPS address
-- `OTP_DEMO_CODE` empty
+- `OTP_DEMO_CODE` empty, and `OTP_DEMO_PHONES` empty
+- `ADMIN_EMAIL` and `ADMIN_SEED_PASSWORD` for your own admin account
 - [Google sign-in](configuration.md#google-sign-in) or [SMS codes](configuration.md#sms-codes), so people can sign in
 
-## 3. Create the tables
+## 3. Create the tables and your admin account
+
+`pnpm db:init` creates the tables, the disclosure templates, voices, languages, starter playbooks and the spam registry, plus **one admin account of your own**. It creates no demo users, contacts or calls, and deletes nothing. Set `ADMIN_EMAIL` and `ADMIN_SEED_PASSWORD` in `.env` first, then:
 
 ```bash
-pnpm --filter @callmate/api exec prisma migrate deploy
+pnpm db:init
 ```
+
+Delete `ADMIN_SEED_PASSWORD` from `.env` afterwards; it is only read by this step. Your users sign up in the app itself with Google or an SMS code.
 
 > [!CAUTION]
-> The seed script **deletes all data** before adding the demo users and the admin account. Run it only once, on a new and empty database, with your own `ADMIN_SEED_PASSWORD`. Then change that password in the admin console.
-
-```bash
-ADMIN_SEED_PASSWORD='choose-a-long-password' pnpm db:seed
-```
+> Never run `pnpm db:seed` on a server. It is the local demo: it **deletes all data** and creates accounts whose logins are published in this repository. It refuses to run when `NODE_ENV=production`.
 
 ## 4. Run the API
 
@@ -99,8 +100,8 @@ sudo systemctl restart callmate
 ## Before you go live
 
 - [ ] `/health` names the agent and phone line you expect
-- [ ] Signing in with `123456` fails
-- [ ] The admin password is changed, and only people who need the console have an account
+- [ ] Signing in with `123456` fails, and `admin@callmate.local` does not exist
+- [ ] Only people who need the console have an admin account, and `ADMIN_SEED_PASSWORD` is out of `.env`
 - [ ] The database is backed up and not reachable from the internet
 - [ ] A test call to your own phone starts with the AI disclosure and recording notice
 - [ ] Your vendors have spending limits

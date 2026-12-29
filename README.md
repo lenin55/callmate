@@ -25,6 +25,8 @@ Tell Callmate "ask the pharmacy if Dolo 650 is in stock". It plans the questions
 
 You can run all of it on your computer **without an API key**: calls are scripted until you connect a voice AI and a phone line.
 
+Callmate is **entirely self-hosted**. There is no Callmate service, account or server anywhere: you run the API and the database, and you bring your own keys for the voice AI, the phone line and sign-in. Nothing it does reaches anyone else's backend.
+
 <div align="center">
 <img src="store-assets/website-screenshots/callmate-home-dashboard.png" alt="Home screen with today's calls" width="240">
 &nbsp;
@@ -87,7 +89,7 @@ Then start each part in its own terminal:
 | `pnpm android` | The app on an Android emulator (start the emulator first) |
 | `pnpm dev:admin` | Admin console at http://localhost:5173 |
 
-**Demo logins:** in the app, phone `90000 00421` and code `123456`. In the admin console, `admin@callmate.local` and `callmate-admin-dev`.
+**Demo logins**, created by `pnpm db:setup` on your own machine: in the app, phone `90000 00421` and code `123456`; in the admin console, `admin@callmate.local` and `callmate-admin-dev`. They exist only in your local database. When you put Callmate on a server, use `pnpm db:init` instead: it creates your own admin account and no demo data ([self-hosting](docs/self-hosting.md)).
 
 **Try a call:** on Home, tap **Check medicine stock**, then press and hold the call button. For an incoming call, go to **You → Developer → Unknown caller**.
 
