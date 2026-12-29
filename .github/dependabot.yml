@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Versions that must match the Expo SDK move together with `npx expo install --fix`.
+      - dependency-name: "expo*"
+      - dependency-name: "react*"
+      - dependency-name: "@expo/*"
+      - dependency-name: "@shopify/react-native-skia"

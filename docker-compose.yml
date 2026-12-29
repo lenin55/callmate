@@ -1,0 +1,12 @@
+# Local PostgreSQL for development and tests. Matches callmate-api/.env.example.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: callmate
+      POSTGRES_PASSWORD: callmate
+      POSTGRES_DB: callmate
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+volumes:
+  db:

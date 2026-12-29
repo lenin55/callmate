@@ -1,0 +1,12 @@
+# Each top-level callmate-* folder is one workspace package.
+packages:
+  - "callmate-api"
+  - "callmate-admin"
+  - "callmate-app"
+  - "callmate-shared"
+
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - esbuild
+  - prisma

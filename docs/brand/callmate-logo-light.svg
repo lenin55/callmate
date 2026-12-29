@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="88" viewBox="0 0 340 88">
+  <g transform="translate(12, 12)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M 32 10 A 22 22 0 1 0 54 32" stroke="#0D5C55" stroke-width="2.8"/>
+      <line x1="23" y1="26" x2="23" y2="38" stroke="#0D5C55" stroke-width="4"/>
+      <line x1="32" y1="20.5" x2="32" y2="43.5" stroke="#0D5C55" stroke-width="4"/>
+      <line x1="41" y1="26" x2="41" y2="38" stroke="#0D5C55" stroke-width="4"/>
+      <path d="M 48.5 6.5 Q 50.48 13.52 57.5 15.5 Q 50.48 17.48 48.5 24.5 Q 46.52 17.48 39.5 15.5 Q 46.52 13.52 48.5 6.5 Z" fill="#E08A1E"/>
+    </g>
+  </g>
+  <text x="90" y="55" font-family="'Futura', 'Century Gothic', 'Sora', sans-serif" font-size="36" font-weight="500" letter-spacing="0.02em">
+    <tspan fill="#0E201E">Call</tspan><tspan fill="#E08A1E" font-style="italic">mate</tspan>
+  </text>
+</svg>

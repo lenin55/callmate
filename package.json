@@ -1,0 +1,29 @@
+{
+  "name": "callmate-ai",
+  "license": "Apache-2.0",
+  "description": "Open-source AI phone assistant that screens incoming calls and makes calls for you, in 8 Indian languages.",
+  "author": "Lenin Mariya Joseph (https://github.com/lenin55)",
+  "homepage": "https://github.com/lenin55/callmate#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/lenin55/callmate.git" },
+  "bugs": "https://github.com/lenin55/callmate/issues",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:api": "pnpm --filter @callmate/api dev",
+    "dev:admin": "pnpm --filter @callmate/admin dev",
+    "dev:app": "pnpm --filter @callmate/app start",
+    "web:app": "pnpm --filter @callmate/app web",
+    "android": "pnpm --filter @callmate/app android",
+    "db:setup": "pnpm --filter @callmate/api db:setup",
+    "db:seed": "pnpm --filter @callmate/api db:seed",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 --if-present test",
+    "ota:preview": "pnpm --filter @callmate/app ota:preview",
+    "ota:prod": "pnpm --filter @callmate/app ota:prod",
+    "ota:list": "pnpm --filter @callmate/app ota:list"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

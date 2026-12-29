@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Node / React Native / Expo
+node_modules/
+.expo/
+dist/
+build/
+*.tsbuildinfo
+
+# Android / iOS
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+# Turborepo
+.turbo/
+.pnpm-install.lock/
+callmate-api/prisma/dev.db*

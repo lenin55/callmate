@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove real phone numbers, transcripts and keys first. For a security problem, [report it privately](https://github.com/lenin55/callmate/security/advisories/new)."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [Mobile app, API, Admin console, Voice AI or telephony, Docs or setup]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Phone and OS, Node version, commit, and which voice or phone provider (or scripted calls).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots

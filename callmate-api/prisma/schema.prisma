@@ -1,0 +1,570 @@
+// Callmate phase 1 data model. Contacts, transcripts and audio are sensitive personal data:
+// they cascade-delete with the user and transcripts/audio are purged by the retention sweep.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TaskStatus {
+  DRAFT
+  PLANNED
+  CONFIRMED
+  DIALLING
+  RINGING
+  IN_PROGRESS
+  COMPLETED
+  ENDED
+  CANCELLED
+  FAILED
+}
+
+enum ScreeningStatus {
+  RINGING
+  SCREENING
+  AWAITING_USER
+  REPLYING
+  USER_ON_CALL
+  ENDED
+}
+
+enum SpamStatus {
+  ACTIVE
+  DISPUTED
+  CLEARED
+}
+
+enum ReportStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AdminRole {
+  ADMIN
+  SUPPORT
+}
+
+enum AvailabilityMode {
+  AVAILABLE
+  IN_MEETING
+  DRIVING
+  DEEP_WORK
+  WITH_CLIENT
+  AFTER_HOURS
+}
+
+enum ContactCategory {
+  CLIENT
+  LEAD
+  VENDOR
+  VIP
+  TEAM
+  PERSONAL
+}
+
+enum ContactTone {
+  CASUAL
+  WARM
+  PROFESSIONAL
+}
+
+enum CallbackMode {
+  REMIND
+  AUTO_PRECONFIRMED
+}
+
+enum CallbackStatus {
+  SUGGESTED
+  SCHEDULED
+  DIALLING
+  COMPLETED
+  CANCELLED
+  MISSED
+}
+
+enum MemorySource {
+  USER
+  AI_SUGGESTED
+}
+
+enum MemoryStatus {
+  SAVED
+  SUGGESTED
+  DISMISSED
+}
+
+enum FeedItemType {
+  SERVICE
+  FAQ
+  POLICY
+  OFFER
+  HOURS
+  LOCATION
+}
+
+enum BusinessModerationStatus {
+  APPROVED
+  FLAGGED
+  DISABLED
+}
+
+model User {
+  id              String    @id @default(cuid())
+  phone           String?   @unique
+  email           String?   @unique
+  googleId        String?   @unique
+  authProvider    String    @default("phone")
+  displayName     String
+  /// Possessive user reference per language, e.g. { "ta": "லெனின் அவர்களின்" }.
+  nativeRefs      Json?
+  region          String    @default("IN")
+  onboarded       Boolean   @default(false)
+  consentAt       DateTime?
+  suspended       Boolean   @default(false)
+  suspendedReason String?
+  /// Per-user salt for device contact hashes (sha256(salt + e164)).
+  contactSalt     String
+  /// Callmate number that answers this user's incoming calls (E.164), assigned in the admin console.
+  screeningNumber String?   @unique
+  /// Bolna agent answering on that number, when this user has one of their own.
+  screeningAgentId String?
+  /// Active subscription tier: 'starter' | 'individual' | 'pro' | 'business'
+  planId          String    @default("starter")
+  /// 'monthly' | 'annual'
+  billingCycle    String    @default("monthly")
+  /// Extra never-expiring AI booster minutes purchased via top-up packs.
+  topUpMinutes    Int       @default(0)
+  planUpdatedAt   DateTime  @default(now())
+  lastActiveAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  settings        Settings?
+  contacts        SavedContact[]
+  contactHashes   ContactHash[]
+  calls           Call[]
+  tasks           CallTask[]
+  screenings      ScreeningSession[]
+  blocks          Block[]
+  spamReports     SpamReport[]
+  blockEvents     SpamBlockEvent[]
+  callbacks       Callback[]
+  contactMemories ContactMemory[]
+  businessProfile BusinessProfile?
+
+  @@index([screeningAgentId])
+}
+
+model Settings {
+  userId           String   @id
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  languages        String[]
+  defaultLanguage  String
+  voice            String
+  assistantName    String?
+  screeningEnabled Boolean  @default(true)
+  quietEnabled     Boolean  @default(false)
+  quietStart       String   @default("22:00")
+  quietEnd         String   @default("07:00")
+  ruleUnknown      String   @default("answer")
+  ruleContacts     String   @default("ring")
+  ruleSpam         String   @default("block")
+  listenLive       Boolean  @default(true)
+  handover         Boolean  @default(true)
+  keepAudio        Boolean  @default(true)
+  retentionDays    Int      @default(30)
+  permScreen       Boolean  @default(false)
+  permContacts     Boolean  @default(false)
+  permMic           Boolean          @default(false)
+  permNotif         Boolean          @default(false)
+  availabilityMode  AvailabilityMode @default(AVAILABLE)
+  availabilityUntil DateTime?
+  availabilityNote  String?
+  updatedAt         DateTime         @updatedAt
+}
+
+model OtpRequest {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model SavedContact {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  tag       String?
+  language  String
+  hue       Int
+  initials  String
+  category  ContactCategory @default(PERSONAL)
+  tone      ContactTone     @default(WARM)
+  vipBypass Boolean         @default(false)
+  createdAt DateTime        @default(now())
+
+  calls     Call[]
+  tasks     CallTask[]
+  memories  ContactMemory[]
+  callbacks Callback[]
+
+  @@index([userId, name])
+}
+
+model ContactHash {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hash      String
+  createdAt DateTime @default(now())
+
+  @@id([userId, hash])
+}
+
+model Call {
+  id                  String        @id @default(cuid())
+  userId              String
+  user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// 'out' | 'in' | 'spam'
+  kind                String
+  name                String
+  number              String
+  numberDisplay       String
+  contactId           String?
+  contact             SavedContact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  hue                 Int?
+  initials            String?
+  startedAt           DateTime
+  durationSec         Int
+  language            String
+  summary             String
+  /// [{ label, value }]
+  points              Json
+  /// false when an outbound call was cancelled before anyone answered.
+  answered            Boolean       @default(true)
+  feedback            String?
+  feedbackNote        String?
+  hasAudio            Boolean       @default(false)
+  recordingUrl        String?
+  audioExpiresAt      DateTime?
+  transcriptExpiresAt DateTime?
+  spamCategory        String?
+  spamReports         Int?
+  createdAt           DateTime      @default(now())
+
+  transcript TranscriptLine[]
+  followUps  FollowUp[]
+  task       CallTask?
+  callbacks  Callback[]
+
+  @@index([userId, startedAt])
+  @@index([userId, kind, startedAt])
+  @@index([startedAt])
+}
+
+model TranscriptLine {
+  id     String  @id @default(cuid())
+  callId String
+  call   Call    @relation(fields: [callId], references: [id], onDelete: Cascade)
+  idx    Int
+  /// 'cm' | 'them' | 'sys' | 'you'
+  who    String
+  name   String?
+  text   String
+  tr     String?
+  atSec  Int?
+
+  @@unique([callId, idx])
+}
+
+model FollowUp {
+  id     String  @id @default(cuid())
+  callId String
+  call   Call    @relation(fields: [callId], references: [id], onDelete: Cascade)
+  idx    Int
+  text   String
+  done   Boolean @default(false)
+
+  @@index([callId, idx])
+}
+
+model CallTask {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contactId   String
+  contact     SavedContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  status      TaskStatus   @default(PLANNED)
+  goal        String
+  language    String
+  plan        Json
+  /// { text, tr? } rendered from the locked template when the plan was made.
+  opening     Json
+  planHash    String
+  listenLive  Boolean
+  handover    Boolean
+  tookOver    Boolean      @default(false)
+  confirmedAt DateTime?
+  holdMs      Int?
+  callId      String?      @unique
+  call        Call?        @relation(fields: [callId], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId, confirmedAt])
+  @@index([status])
+}
+
+model ScreeningSession {
+  id            String          @id @default(cuid())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// 'unknown' | 'spam'
+  kind          String
+  status        ScreeningStatus @default(RINGING)
+  number        String
+  numberDisplay String
+  location      String
+  label         String
+  tags          Json
+  intent        Json?
+  replies       Json
+  callId        String?
+  startedAt     DateTime        @default(now())
+  endedAt       DateTime?
+
+  @@index([userId, startedAt])
+}
+
+model Block {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  number    String
+  createdAt DateTime @default(now())
+
+  @@id([userId, number])
+}
+
+/// The shared spam registry (admin-moderated).
+model SpamNumber {
+  id        String     @id @default(cuid())
+  number    String     @unique
+  category  String
+  label     String
+  reports   Int        @default(0)
+  status    SpamStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model SpamReport {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  number      String
+  category    String
+  note        String?
+  callId      String?
+  status      ReportStatus @default(PENDING)
+  moderatedAt DateTime?
+  moderatedBy String?
+  createdAt   DateTime     @default(now())
+
+  @@index([status, createdAt])
+}
+
+/// One row per blocked spam call: silent blocks that never reached the AI (callId null) and
+/// AI-handled spam calls (callId set). Drives the spam shield chart and home stats.
+model SpamBlockEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  number    String
+  category  String
+  callId    String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+/// Recipients who told the assistant "don't call again". Callmate never dials them again, for any user.
+model OptOut {
+  number       String   @id
+  reason       String?
+  sourceCallId String?
+  createdAt    DateTime @default(now())
+}
+
+model Template {
+  id              String   @id @default(cuid())
+  language        String
+  region          String
+  disclosure      String
+  recordingNotice String
+  translation     String?
+  version         Int      @default(1)
+  updatedAt       DateTime @updatedAt
+  updatedBy       String?
+
+  @@unique([language, region])
+}
+
+model VoiceConfig {
+  id        String   @id
+  name      String
+  desc      String
+  enabled   Boolean  @default(true)
+  languages String[]
+}
+
+model LanguageConfig {
+  id              String  @id
+  native          String
+  name            String
+  enabled         Boolean @default(true)
+  outboundEnabled Boolean @default(false)
+}
+
+model Admin {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  name              String
+  passwordHash      String
+  role              AdminRole @default(ADMIN)
+  /// Admin tokens issued before this moment are rejected (set when the password changes).
+  passwordChangedAt DateTime?
+  createdAt         DateTime  @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  /// 'admin' | 'user' | 'system'
+  actorType  String
+  actorId    String?
+  actorLabel String
+  action     String
+  targetType String?
+  targetId   String?
+  reason     String?
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+}
+
+model Callback {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contactId    String?
+  contact      SavedContact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  sourceCallId String?
+  sourceCall   Call?          @relation(fields: [sourceCallId], references: [id], onDelete: SetNull)
+  targetName   String
+  targetPhone  String
+  reason       String
+  scheduledFor DateTime
+  mode         CallbackMode   @default(REMIND)
+  status       CallbackStatus @default(SUGGESTED)
+  language     String         @default("en")
+  plan         Json
+  opening      Json
+  planHash     String?
+  holdMs       Int?
+  confirmedAt  DateTime?
+  retryPolicy  Json
+  resultCallId String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([userId, status, scheduledFor])
+  @@index([userId, contactId])
+  @@index([sourceCallId])
+}
+
+model ContactMemory {
+  id           String       @id @default(cuid())
+  contactId    String
+  contact      SavedContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fact         String
+  source       MemorySource @default(USER)
+  status       MemoryStatus @default(SAVED)
+  sourceCallId String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([contactId, status])
+  @@index([userId, status])
+}
+
+model BusinessProfile {
+  userId           String                   @id
+  user             User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName     String
+  category         String
+  city             String
+  locationNote     String?
+  workingHours     String?
+  vibe             String?
+  targetCustomers  String?
+  greetingContext  String?
+  enabled          Boolean                  @default(true)
+  moderationStatus BusinessModerationStatus @default(APPROVED)
+  moderationNote   String?
+  moderatedAt      DateTime?
+  moderatedBy      String?
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  feedItems FeedItem[]
+}
+
+model FeedItem {
+  id        String          @id @default(cuid())
+  userId    String
+  profile   BusinessProfile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  type      FeedItemType
+  title     String
+  content   String
+  priceHint String?
+  active    Boolean         @default(true)
+  sortOrder Int             @default(0)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([userId, active, sortOrder])
+}
+
+model Playbook {
+  id                String           @id @default(cuid())
+  slug              String           @unique
+  title             String
+  category          String
+  description       String
+  goalTemplate      String
+  defaultPlan       Json
+  suggestedCategory ContactCategory?
+  defaultLanguage   String           @default("auto")
+  badge             String?
+  active            Boolean          @default(true)
+  sortOrder         Int              @default(0)
+  usageCount        Int              @default(0)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([active, sortOrder])
+}
