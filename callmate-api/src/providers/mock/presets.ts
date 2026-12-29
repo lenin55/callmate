@@ -1,6 +1,6 @@
 /**
  * The prototype's scripted outbound conversations (prototype/index.html, PRESETS), copied verbatim.
- * The prototype hard-codes "Lenin" and "Kavya"; here they come from the persona so any user hears
+ * The prototype hard-codes "Lenin" and "Arjun"; here they come from the persona so any user hears
  * their own name. Line 0 is always the rendered opening (the locked template), never a literal.
  */
 import { TA_FORMAL_POSSESSIVE, type LangId, type RenderedOpening } from '@callmate/shared';

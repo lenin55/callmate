@@ -14,7 +14,7 @@ export const call: AdminCall = AdminCallZ.parse({
 export const transcript: Transcript = TranscriptResZ.parse({
   language: 'ta', translated: true,
   lines: [
-    { who: 'cm', name: 'Kavya', text: 'வணக்கம், நான் லெனின் அவர்களின் AI உதவியாளர்.', tr: "Hello, I'm Lenin's AI assistant." },
+    { who: 'cm', name: 'Arjun', text: 'வணக்கம், நான் லெனின் அவர்களின் AI உதவியாளர்.', tr: "Hello, I'm Lenin's AI assistant." },
     { who: 'them', name: 'Ravi', text: 'நான் SwiftDrop கூரியரிலிருந்து பேசுகிறேன்.', tr: "I'm calling from SwiftDrop Courier." },
   ],
 });

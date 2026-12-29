@@ -14,7 +14,7 @@ export const DEMO_USER = {
 };
 
 export const DEMO_SETTINGS = {
-  languages: ['en', 'ta'], defaultLanguage: 'ta', voice: 'diya', assistantName: null as string | null, screeningEnabled: true,
+  languages: ['en', 'ta'], defaultLanguage: 'ta', voice: 'arjun', assistantName: null as string | null, screeningEnabled: true,
   quietEnabled: true, quietStart: '22:00', quietEnd: '07:00',
   ruleUnknown: 'answer', ruleContacts: 'ring', ruleSpam: 'block',
   listenLive: true, handover: true, keepAudio: true, retentionDays: 30,

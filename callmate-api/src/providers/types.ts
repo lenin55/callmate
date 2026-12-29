@@ -30,7 +30,7 @@ export interface ScriptLine {
 
 /** Who the assistant speaks for, and as whom. */
 export interface Persona {
-  /** Assistant voice name, e.g. "Kavya", or the user's custom name for it. Not a voice id. */
+  /** Assistant voice name, e.g. "Arjun", or the user's custom name for it. Not a voice id. */
   assistant: string;
   /** The voice it speaks with. */
   voice?: VoiceId;
@@ -245,7 +245,7 @@ export interface BusinessDraftResult {
 
 export interface CallAgentProvider {
   readonly name: string;
-  /** Turn the user's goal into the short list of questions shown as "Kavya will ask". */
+  /** Turn the user's goal into the short list of questions shown as "Arjun will ask". */
   plan(input: PlanInput): string[];
   planAsync?(input: PlanInput): Promise<string[]>;
   /** The full scripted conversation for an outbound call. Line 0 should be `task.opening` (ScriptGuard enforces it). */

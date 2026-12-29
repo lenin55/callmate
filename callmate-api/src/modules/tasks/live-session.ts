@@ -339,7 +339,7 @@ export class OutboundSession extends LiveCall {
     if (this.finished) throw conflict('CALL_ENDED', 'This call has already ended');
   }
 
-  /** "You → Kavya: …", then the agent works the instruction into the rest of the script. */
+  /** "You → Arjun: …", then the agent works the instruction into the rest of the script. */
   instruct(text: string): void {
     this.assertLive();
     this.emit({ type: 'sys', text: `You → ${this.assistant}: ${text}`, tone: 'you', icon: 'msg' });

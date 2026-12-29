@@ -96,7 +96,7 @@ const mockSuggestedCallbackFixture = CallbackZ.parse({
   status: 'SUGGESTED',
   language: 'en',
   plan: ['Confirm kitchen tile samples delivery at 5 PM'],
-  opening: { text: 'Hi, I am Kavya calling as Lenin’s AI assistant.' },
+  opening: { text: 'Hi, I am Arjun calling as Lenin’s AI assistant.' },
   planHash: 'hash1',
   confirmedAt: null,
   retryPolicy: { maxRetries: 2, intervalMinutes: 15 },
@@ -288,7 +288,7 @@ describe('Solopreneur Phase 1 UI components', () => {
       summary: 'Asked to call back at 5 PM with tile quote.',
       points: [{ label: 'Callback', value: '5:00 PM' }],
       followUps: [{ text: 'Send PDF quote', done: false }],
-      assistantName: 'Kavya',
+      assistantName: 'Arjun',
     });
     expect(digest).toContain('*Callmate Summary · Rohan Mehta*');
     expect(digest).toContain('• Callback: *5:00 PM*');

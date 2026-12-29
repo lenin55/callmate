@@ -12,7 +12,7 @@
 
 - **Languages:** Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi and English, including code-mixed speech (Tanglish, Hinglish). Each language is shown in its own script.
 - **Platforms:** Android first, then iOS. One React Native (Expo) codebase.
-- **The assistant** has a name and voice the user picks (Kavya, Arjun or Meera). In examples below it is "Kavya" and the user is "Lenin".
+- **The assistant** has a name and voice the user picks (Diya, Arjun, Rhea, Kabir and four more). In examples below it is "Arjun" and the user is "Lenin".
 
 **Who it's for:** busy professionals who miss calls; people who avoid phone calls (bookings, chasing, follow-ups); families coordinating across languages (e.g. calling Amma in Tamil); online shoppers dealing with delivery agents; later, small businesses (Phase 2).
 
@@ -20,8 +20,8 @@
 
 | Job | What happens |
 |---|---|
-| **Make calls for you** (outbound) | You say who to call and what you need ("Ask Ganesh Medicals if Dolo 650 is in stock and if they can deliver before 7"). Kavya turns it into a short plan of questions. **You hold a button to confirm.** Kavya calls, says it's an AI first, asks the questions, and you watch a live transcript with the answers ticking off. You can instruct it, take over, or end. Afterwards: summary, answers, follow-ups. |
-| **Screen calls for you** (incoming) | Unknown numbers reach Kavya first. Kavya says it's your AI assistant, finds out who is calling and why ("Ravi from SwiftDrop Courier, parcel at the gate"), and asks you: reply through Kavya, pick up, decline or block. |
+| **Make calls for you** (outbound) | You say who to call and what you need ("Ask Ganesh Medicals if Dolo 650 is in stock and if they can deliver before 7"). Arjun turns it into a short plan of questions. **You hold a button to confirm.** Arjun calls, says it's an AI first, asks the questions, and you watch a live transcript with the answers ticking off. You can instruct it, take over, or end. Afterwards: summary, answers, follow-ups. |
+| **Screen calls for you** (incoming) | Unknown numbers reach Arjun first. Arjun says it's your AI assistant, finds out who is calling and why ("Ravi from SwiftDrop Courier, parcel at the gate"), and asks you: reply through Arjun, pick up, decline or block. |
 | **Shield you from spam** | Known spam numbers get a polite brush-off and are blocked and reported automatically, or blocked silently. A Spam shield screen shows what was blocked this week. |
 
 ### Non-negotiables (never break these, in any phase)
@@ -178,13 +178,13 @@ Note: Phase 1 is **user-scoped**. The Phase 2 business features need an `Account
 |---|---|---|---|
 | Welcome | `#welcome` | Orb, greeting cycling through languages, Get started / I already use Callmate | — |
 | Sign in *(added)* | — | Phone + 6-digit code (dev code pre-filled) | `POST /v1/auth/otp/request`, `/verify` |
-| Name *(added)* | — | "What should Kavya call you?" for new accounts | `PATCH /v1/me` |
+| Name *(added)* | — | "What should Arjun call you?" for new accounts | `PATCH /v1/me` |
 | Languages (1 of 3) | `#lang` | Languages callers speak + default for outbound | `POST /v1/me/onboarding` (at the end) |
 | Assistant voice (2 of 3) | `#voice` | 8 modern Indian voices tiered by plan (Starter: Diya/Arjun/Rhea/Kabir; Individual+: Ananya/Dev; Pro+: Tara/Aditya) + optional custom assistant name (e.g. "Jessi") + locked opening preview | `GET /v1/me/opening` |
 | Permissions (3 of 3) | `#perm` | Call-screening role (required), contacts, mic, notifications; recording consent for India | `POST /v1/me/onboarding` |
 | All set | `#ready` | What the assistant will and won't do | — |
-| Home | `#home` | Screening status + switch, 1-tap Availability Status pills, Quick Playbooks, Callbacks queue, ask Kavya, Action Hub & Brief shortcuts, stats, today's calls | `GET /v1/home`, `PATCH /v1/me/settings`, `/v1/callbacks`, `/v1/playbooks` |
-| Calls | `#calls` | All calls with filters (All, Screened, By Kavya, Blocked) and counts | `GET /v1/calls` |
+| Home | `#home` | Screening status + switch, 1-tap Availability Status pills, Quick Playbooks, Callbacks queue, ask Arjun, Action Hub & Brief shortcuts, stats, today's calls | `GET /v1/home`, `PATCH /v1/me/settings`, `/v1/callbacks`, `/v1/playbooks` |
+| Calls | `#calls` | All calls with filters (All, Screened, By Arjun, Blocked) and counts | `GET /v1/calls` |
 | Call summary | `#detail` | Outcome, points, follow-ups, callback suggestion banner, Contact Memory suggestions, 1-tap Copy WhatsApp Digest, recording, transcript + translation | `GET /v1/calls/:id`, `/v1/callbacks`, `/v1/contacts/:id/memories` |
 | Action Hub *(added)* | — | Unified queue of Suggested/Upcoming Callbacks + Pending Follow-Ups + Pending Contact Memories across calls | `GET /v1/action-hub`, `/v1/callbacks/*`, `/v1/calls/:id/follow-ups/:fid` |
 | Contact Timeline *(added)* | — | Edit contact category (`CLIENT`/`LEAD`/`VENDOR`/`VIP`/`TEAM`/`PERSONAL`), tone, VIP ring-through bypass, editable memories, past calls & callbacks | `GET /v1/contacts/:id/timeline`, `/v1/contacts/:id/memories` |

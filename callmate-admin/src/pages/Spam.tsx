@@ -11,7 +11,7 @@ export function Spam() {
   const tab: Tab = params.get('tab') === 'reports' ? 'reports' : 'registry';
   return (
     <>
-      <PageHead title="Spam" lead="The shared registry decides which callers Kavya blocks. User reports land in the moderation queue."
+      <PageHead title="Spam" lead="The shared registry decides which callers Arjun blocks. User reports land in the moderation queue."
         actions={<Segmented label="Spam section" value={tab} onChange={v => setParams(v === 'registry' ? {} : { tab: v })}
           options={[{ value: 'registry', label: 'Registry' }, { value: 'reports', label: 'Reports' }]} />} />
       {tab === 'registry' ? <SpamRegistry /> : <SpamReports />}

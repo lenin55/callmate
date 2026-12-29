@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { planPreview } from '@/lib/api/queries';
 
 /**
- * "Kavya will ask": re-plans 550 ms after typing stops (the prototype's debounce), showing a thinking
+ * "Arjun will ask": re-plans 550 ms after typing stops (the prototype's debounce), showing a thinking
  * state in between. Stale responses are dropped.
  */
 export function usePlanPreview(goal: string, contactId: string | null, delay = 550) {

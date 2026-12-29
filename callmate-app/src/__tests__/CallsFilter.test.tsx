@@ -12,7 +12,7 @@ describe('Calls filters', () => {
     const onChange = jest.fn();
     await render(
       <FilterBar value="all" onChange={onChange} counts={{ all: 7, in: 2, out: 2, spam: 3 }}
-        options={[['all', 'All'], ['in', 'Screened'], ['out', 'By Kavya'], ['spam', 'Blocked']]} />,
+        options={[['all', 'All'], ['in', 'Screened'], ['out', 'By Arjun'], ['spam', 'Blocked']]} />,
     );
     expect(screen.getByTestId('count-all')).toHaveTextContent('7');
     expect(screen.getByTestId('count-in')).toHaveTextContent('2');

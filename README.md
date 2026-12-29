@@ -19,7 +19,7 @@ Built for Indian languages: Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali an
 
 </div>
 
-> "Hi, I'm Kavya, Lenin's AI assistant from Callmate. This call may be recorded."
+> "Hi, I'm Arjun, Lenin's AI assistant from Callmate. This call may be recorded."
 
 Tell Callmate "ask the pharmacy if Dolo 650 is in stock". It plans the questions, waits for you to hold to confirm, makes the call in the language you pick and shows you the answers as they come in. When an unknown number calls, it finds out who it is and why, and you decide what happens next.
 

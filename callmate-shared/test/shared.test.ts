@@ -86,12 +86,12 @@ describe('solopreneur helpers', () => {
       summary: 'Dolo 650 in stock.',
       points: [{ label: 'Stock', value: '2 strips' }],
       followUps: [{ text: 'Keep ₹62 ready', done: false }],
-      assistantName: 'Kavya',
+      assistantName: 'Arjun',
     });
     expect(out).toContain('*Callmate Summary · Ganesh Medicals*');
     expect(out).toContain('• Stock: *2 strips*');
     expect(out).toContain('☐ Keep ₹62 ready');
-    expect(out).toContain('_Handled by Kavya · Callmate AI_');
+    expect(out).toContain('_Handled by Arjun · Callmate AI_');
   });
 
   it('derives tone using contact category and explicit tone', () => {

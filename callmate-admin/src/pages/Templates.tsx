@@ -24,7 +24,7 @@ export function Templates() {
 
   return (
     <>
-      <PageHead title="Templates" lead={<>The opening every call starts with: the AI disclosure, then the recording notice, per language and region. Kavya says it before anything else, on every call. <LockBadge /></>} />
+      <PageHead title="Templates" lead={<>The opening every call starts with: the AI disclosure, then the recording notice, per language and region. Arjun says it before anything else, on every call. <LockBadge /></>} />
       {q.isPending ? <Loading /> : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.data.items.length === 0 ? (
         <Empty icon="doc" title="No templates found" />
       ) : (

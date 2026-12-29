@@ -2,7 +2,7 @@ import { initialLive, liveReducer, type LiveLine } from '@/lib/live';
 
 describe('live event reducer', () => {
   it('streams a line word by word and finishes it with its translation', () => {
-    let s = liveReducer(initialLive, { type: 'line.start', lineId: 'l1', who: 'cm', name: 'Kavya' });
+    let s = liveReducer(initialLive, { type: 'line.start', lineId: 'l1', who: 'cm', name: 'Arjun' });
     s = liveReducer(s, { type: 'line.delta', lineId: 'l1', text: 'வணக்கம்,' });
     s = liveReducer(s, { type: 'line.delta', lineId: 'l1', text: 'நான்' });
     const mid = s.items[0] as LiveLine;

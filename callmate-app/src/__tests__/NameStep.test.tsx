@@ -6,8 +6,8 @@ const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top:
 
 it('name step asks with the assistant name and only continues with a non-empty name', async () => {
   const onSubmit = jest.fn();
-  await render(<SafeAreaProvider initialMetrics={metrics}><NameStep assistant="Kavya" onSubmit={onSubmit} /></SafeAreaProvider>);
-  expect(screen.getByText('What should Kavya call you?')).toBeTruthy();
+  await render(<SafeAreaProvider initialMetrics={metrics}><NameStep assistant="Arjun" onSubmit={onSubmit} /></SafeAreaProvider>);
+  expect(screen.getByText('What should Arjun call you?')).toBeTruthy();
   const next = screen.getByTestId('name-next');
   expect(next.props.accessibilityState.disabled).toBe(true);
   await fireEvent.changeText(screen.getByTestId('name-input'), '   ');

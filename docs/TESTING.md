@@ -45,7 +45,7 @@ pnpm dev:admin
 
 | Who | Login | What's there |
 |---|---|---|
-| **Lenin** (main demo user) | phone `+91 90000 00421`, code `123456` (or **Continue with Google** → **Lenin**) | Onboarded. Assistant Kavya, languages English + Tamil (default Tamil). 6 saved contacts (Ganesh Medicals, Spice Route Kitchen, Amma, Priya Raman, Dr. Meena's Clinic, Karthik (Plumber)). 7 calls from the prototype (4 today, 3 yesterday), spam week `[2,1,3,2,0,4,2]`. |
+| **Lenin** (main demo user) | phone `+91 90000 00421`, code `123456` (or **Continue with Google** → **Lenin**) | Onboarded. Assistant Arjun, languages English + Tamil (default Tamil). 6 saved contacts (Ganesh Medicals, Spice Route Kitchen, Amma, Priya Raman, Dr. Meena's Clinic, Karthik (Plumber)). 7 calls from the prototype (4 today, 3 yesterday), spam week `[2,1,3,2,0,4,2]`. |
 | **A brand-new user** | any unused Indian mobile, e.g. `+91 90000 00011`, code `123456` | Goes through name → languages → voice → permissions → all set. Use a new number each time you want to test onboarding. |
 | Other seeded users | `+91 98401 00201` (Ananya Iyer), `+91 98201 00202` (Arjun Mehta), `+91 99001 00203` (Fatima Khan), … code `123456` | Background users with a little call history, mostly for the admin charts. |
 | **Admin** | `admin@callmate.local` / `callmate-admin-dev` at http://localhost:5173 | Full admin role. Change the password from the top bar (**Change password**). Reseeding resets it to `ADMIN_SEED_PASSWORD` in `callmate-api/.env` (default `callmate-admin-dev`). |
@@ -59,7 +59,7 @@ Tick these off in order. "Expected" is what Phase 1 should do; anything differen
 ### A. First launch and onboarding (new user)
 1. Open the app → **Welcome**: orb animates, greeting cycles through 7 languages every ~2 s.
 2. **Get started** → **Sign in**: enter a new number → Send code → code pre-filled → Verify.
-3. **Name step**: "What should Kavya call you?" → Continue is disabled until you type a name.
+3. **Name step**: "What should Arjun call you?" → Continue is disabled until you type a name.
 4. **Languages (1 of 3)**: tap tiles (each in its own script); you can't deselect the last one; pick the default for outbound calls.
 5. **Voice (2 of 3)**: pick a Starter voice (2 female: Diya, Rhea; 2 male: Arjun, Kabir) or sample Individual/Pro+ voices (Ananya, Dev, Tara, Aditya), optionally type a custom assistant name (e.g. "Jessi"), press play: the opening line streams word by word with your chosen/custom name, in the default language, with a locked "Always on" badge.
 6. **Permissions (3 of 3)**: Continue stays disabled until "Screen calls" is on and consent is ticked. "Screen calls" shows the "Set Callmate as your default caller ID & spam app?" dialog. **Allow all** turns everything on one by one.
@@ -67,10 +67,10 @@ Tick these off in order. "Expected" is what Phase 1 should do; anything differen
 
 ### B. Everyday screens (sign in as Lenin)
 1. **Home**: greeting + name; screening card with mini orb; 1-tap **Availability Status Pills** (`Available`, `In a meeting`, `Driving`, `Deep work`, `With a client`, `After hours` + duration timer/note sheet); Action Hub & My Business Feed cards; Quick Playbooks strip; Callbacks queue; Contacts & memory strip; today's stats (`4` screened, `2` blocked, `1` made) and Today calls.
-2. **Calls** tab: filters All / Screened / By Kavya / Blocked with counts; rows grouped Today / Yesterday / earlier (includes seeded solopreneur demo calls `Rohan Mehta` & `Neha Kapoor`).
+2. **Calls** tab: filters All / Screened / By Arjun / Blocked with counts; rows grouped Today / Yesterday / earlier (includes seeded solopreneur demo calls `Rohan Mehta` & `Neha Kapoor`).
 3. **Call summary**: outcome, points, follow-ups (tap to tick), **1-tap Copy WhatsApp Digest** button, Callback suggestion banner (`Remind me` vs hold `Pre-confirm`), **AI-suggested Contact Memories** (Save / Dismiss), link to Contact Timeline, recording player, transcript with English translations, feedback, Call / Schedule callback / Block.
 4. **Action Hub & Contact Timeline**: open Action Hub from Home or You to manage all Suggested/Upcoming Callbacks + Pending Follow-Ups across calls + Pending Memories. Tap any contact (e.g. `Rohan Mehta`, `Neha Kapoor`, `Aarav Textiles`) to edit category/tone/VIP bypass, manage memories, and view past calls + callbacks.
-5. **My Business Feed ("Callmate Brief")**: open from Home or You → try **1-tap Auto-Generate Draft** (business type, city, target customers, vibe) or add/toggle `SERVICE` / `FAQ` / `HOURS` / `OFFER` feed items so Kavya uses them during screening (always after AI disclosure).
+5. **My Business Feed ("Callmate Brief")**: open from Home or You → try **1-tap Auto-Generate Draft** (business type, city, target customers, vibe) or add/toggle `SERVICE` / `FAQ` / `HOURS` / `OFFER` feed items so Arjun uses them during screening (always after AI disclosure).
 6. **Spam** tab: 14 blocked this week, 7 bars animating, today's bar solid, categories, recently blocked list, DND card.
 7. **You** tab: Name and voice, Languages, **Solopreneur & Business** links (`My Business Feed`, `Action Hub & Callbacks`, `Contacts & Memories` sheet with `+ Add contact`), Unknown numbers / contacts / spam rules, quiet hours switch, **locked rows**, retention 7/30/90, audio switch, Export / Delete data.
 
@@ -78,16 +78,16 @@ Tick these off in order. "Expected" is what Phase 1 should do; anything differen
 1. Home → chip **Check medicine stock** → confirm sheet: Ganesh Medicals, Tamil pill, the locked Tamil opening with English translation, 3 questions.
 2. **Tap** the hold button quickly → it shakes, "Hold a little longer to place the call". Nothing is dialled.
 3. **Press and hold** ~1 s → fill completes → circular reveal into the **Live call**.
-4. Live call: REC blinks, "Ringing…" with rings on the orb, then the clock starts; **Kavya's first line is the AI disclosure**; transcript streams word by word, orb turns marigold for Kavya and mint for the pharmacy; goal chips spin then tick ("2 strips in stock", "By 6:30 PM", "₹62, cash on delivery"); English toggle hides/shows translations.
+4. Live call: REC blinks, "Ringing…" with rings on the orb, then the clock starts; **Arjun's first line is the AI disclosure**; transcript streams word by word, orb turns marigold for Arjun and mint for the pharmacy; goal chips spin then tick ("2 strips in stock", "By 6:30 PM", "₹62, cash on delivery"); English toggle hides/shows translations.
 5. Wait for the end: "Writing your summary" → collapses back to Home, the new call is highlighted, toast "Summary saved to Calls", "Calls made" goes up.
 6. Repeat with **Book a table** (English; 8 PM is full, books 8:30) and **Remind Amma** (Tamil).
-7. **Controls:** during a call try **Instruct** (dark sheet: chip or typed text → appears in the transcript as "You → Kavya: …"), **Take over** ("Join the call" → orb turns blue, "You're on the call"), **End** (ends early; summary says what was answered so far).
+7. **Controls:** during a call try **Instruct** (dark sheet: chip or typed text → appears in the transcript as "You → Arjun: …"), **Take over** ("Join the call" → orb turns blue, "You're on the call"), **End** (ends early; summary says what was answered so far).
 8. **New call from scratch:** FAB (+) → contact picker (search) → Priya Raman → type a goal like "Ask if the review moved to Friday and whether I need slides" → plan appears after you stop typing → language Auto · English → Review call → hold → generic scripted call.
 9. Edit check: open a task's confirm sheet, cancel, change the goal, review again: the server re-plans and the old confirmation can't be reused.
 
 ### D. Incoming calls (simulated)
-1. You → **Developer · Simulate a call → Unknown caller**. A banner slides down ("Kavya is answering a call"), auto-opens after ~2 s (or tap it) and **expands** into the screening screen.
-2. Kavya opens with the disclosure, Ravi from SwiftDrop Courier explains, then the panel shows "Why they called" + reply chips.
+1. You → **Developer · Simulate a call → Unknown caller**. A banner slides down ("Arjun is answering a call"), auto-opens after ~2 s (or tap it) and **expands** into the screening screen.
+2. Arjun opens with the disclosure, Ravi from SwiftDrop Courier explains, then the panel shows "Why they called" + reply chips.
 3. Try each ending in separate runs: **Leave it with security** / **I'll come down in 5 min** / **Call back after 8 PM** / **Type a reply** → ends on a fresh Call summary. **Decline** → summary. **Block** → back to Home, "Number blocked and reported". **Pick up** → "One moment, connecting you to Lenin", then **End call** → summary.
 4. **Spam call**: banner in red → brush-off → "Blocked & reported" stamp → Home with "Spam call blocked"; Spam tab count goes up.
 5. The admin can trigger the same from Users → (a user) → Simulate incoming call; the banner appears in the app if that user is signed in.

@@ -105,17 +105,17 @@ State machine: `DRAFT → PLANNED → CONFIRMED → DIALLING → RINGING → IN_
 
 | Method | Path | Body → Response | Notes |
 |---|---|---|---|
-| POST | `/v1/plan/preview` | `PlanPreviewZ` → `PlanPreviewResZ` | Live "Kavya will ask" while typing (no task created). Presets return the prototype's exact plans. |
+| POST | `/v1/plan/preview` | `PlanPreviewZ` → `PlanPreviewResZ` | Live "Arjun will ask" while typing (no task created). Presets return the prototype's exact plans. |
 | POST | `/v1/tasks` | `TaskCreateZ` → `TaskZ` (status `PLANNED`) | Resolves `auto` language from the contact, derives plan via `CallAgentProvider.plan()`, renders opening, computes `planHash`. |
 | GET | `/v1/tasks/:id` | → `TaskZ` | |
 | PATCH | `/v1/tasks/:id` | `TaskPatchZ` → `TaskZ` | Only before confirm. Re-plans, new `planHash`. |
 | POST | `/v1/tasks/:id/confirm` | `TaskConfirmZ` → `TaskZ` (status `DIALLING`, or `RINGING` if the phone already started ringing) | **The only way to dial.** `409 PLAN_CHANGED` on stale hash, `400 HOLD_TOO_SHORT` if `holdMs < 1000`. Audited. |
 | POST | `/v1/tasks/:id/cancel` | → `TaskZ` | |
-| WS | `/v1/tasks/:id/live?token=` | server → `LiveEvent` | `snapshot` first; `realCall: true` means a real phone line, so the app shows text and plays no voice, and `/speak` answers `409 REAL_CALL`. Simulated script: ringing ~2.3 s, `sys` "Connected · Kavya says it’s an AI first", then lines word by word, goal updates, `wrapup`, `ended` with `callId`, `next: 'home'`. |
-| POST | `/v1/tasks/:id/instruct` | `InstructZ` → `204` | Emits `sys` (tone `you`) "You → Kavya: …"; the agent works it in. |
+| WS | `/v1/tasks/:id/live?token=` | server → `LiveEvent` | `snapshot` first; `realCall: true` means a real phone line, so the app shows text and plays no voice, and `/speak` answers `409 REAL_CALL`. Simulated script: ringing ~2.3 s, `sys` "Connected · Arjun says it’s an AI first", then lines word by word, goal updates, `wrapup`, `ended` with `callId`, `next: 'home'`. |
+| POST | `/v1/tasks/:id/instruct` | `InstructZ` → `204` | Emits `sys` (tone `you`) "You → Arjun: …"; the agent works it in. |
 | POST | `/v1/tasks/:id/listen` | `ListenZ` → `204` | Show or hide the live text (state only; the app never plays a real call). |
 | POST | `/v1/tasks/:id/speak` | `TaskSpeakZ` → `TaskSpeakResZ` | Send caller speech (from in-app mic, with optional `detectedLanguage`) during a live call; switches call language if the contact speaks continuously in another language and returns the AI's live reply. |
-| POST | `/v1/tasks/:id/takeover` | → `204` | Agent says "One moment, connecting you to Lenin," stops; emits `sys` "You joined the call · Kavya is listening", `speaker: you`. |
+| POST | `/v1/tasks/:id/takeover` | → `204` | Agent says "One moment, connecting you to Lenin," stops; emits `sys` "You joined the call · Arjun is listening", `speaker: you`. |
 | POST | `/v1/tasks/:id/end` | → `204` | Ends the call; creates the Call record with partial results; `ended` event. |
 
 ### In-app voice (TTS / STT)
@@ -187,7 +187,7 @@ State machine: `DRAFT → PLANNED → CONFIRMED → DIALLING → RINGING → IN_
 ## Implementation notes (callmate-api, phase 1)
 - **Admin metrics**: `calls.today|out|in|spam` are today's counts (IST); `calls.avgDurationSec` is all-time; `daily` is the last 14 IST days, oldest first.
 - **Home stats** (`/v1/home`): `screenedToday` = screened incoming calls today + spam calls blocked today; `spamBlockedToday` = spam calls blocked today (silent or handled); `madeToday` = outbound calls today that connected. "Today" is the IST calendar day.
-- **Opening first**: every live script's first line starts with the rendered template opening verbatim. Where the prototype used a different literal ("Hi, this is Kavya, Lenin's AI assistant…") for screening and spam calls, the template wins, then the prototype's follow-on sentence.
+- **Opening first**: every live script's first line starts with the rendered template opening verbatim. Where the prototype used a different literal ("Hi, this is Arjun, Lenin's AI assistant…") for screening and spam calls, the template wins, then the prototype's follow-on sentence.
 - **Dial safety**: `PhoneZ` requires exactly 10 digits after `+91`, so emergency and short codes (112, 108, 1098…) can't be saved as contacts at all (`400 VALIDATION`). As defence in depth, `BLOCKED_DIAL_PREFIXES` are re-checked at contact create, task create/patch, confirm and inside the telephony guard (`400 BLOCKED_NUMBER`); a prefix only blocks numbers shorter than a full 10-digit Indian number, so Delhi landlines like `+91 11 2xxx xxxx` stay callable. Tasks in a language whose config has `outboundEnabled: false` are refused (`400 LANGUAGE_UNAVAILABLE`).
 - **Tasks**: a goal that yields no plan creates a `DRAFT` task; confirming it is `400 PLAN_EMPTY`. Confirm also re-renders the opening; if an admin changed the template since the plan was made the task gets the new opening/hash and confirm is `409 PLAN_CHANGED`. Other refusals: `409 INVALID_STATE`, `429 DAILY_LIMIT`, `403 RECIPIENT_OPTED_OUT`. Live controls on a call that isn't running: `409 NO_LIVE_CALL` / `CALL_ENDED`, take over before answer `409 NOT_CONNECTED`. `/cancel` while ringing ends the call and records "Call cancelled before anyone answered." (returns the task with `callId`).
 - **WebSockets**: `?token=` is checked before the upgrade; a bad or missing token fails the handshake with HTTP 401 (403 for suspended). After connecting, state errors arrive as an `error` event followed by a close (`4409` not confirmed / failed, `4404` not found). Reconnecting to a finished call replays `snapshot` + `ended`.

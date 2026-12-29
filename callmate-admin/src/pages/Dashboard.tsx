@@ -45,7 +45,7 @@ export function Dashboard() {
               <h2 id="h-calls" className="sec-label">Calls today</h2>
               <div className="tiles">
                 <MetricTile label="All calls" value={fmtInt(m.calls.today)} accent="brand" sub={`Avg ${fmtDuration(m.calls.avgDurationSec)} long`} />
-                <MetricTile label="Outbound (Kavya called)" value={fmtInt(m.calls.out)} accent="ai" sub={`${fmtInt(last14.out)} in 14 days`} />
+                <MetricTile label="Outbound (Arjun called)" value={fmtInt(m.calls.out)} accent="ai" sub={`${fmtInt(last14.out)} in 14 days`} />
                 <MetricTile label="Screened incoming" value={fmtInt(m.calls.in)} accent="brand" sub={`${fmtInt(last14.in)} in 14 days`} />
                 <MetricTile label="Spam handled" value={fmtInt(m.calls.spam)} accent="danger" sub={`${fmtInt(last14.spam)} in 14 days`} />
               </div>

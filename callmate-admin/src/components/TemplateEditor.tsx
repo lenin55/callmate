@@ -11,7 +11,7 @@ interface Props {
   onCancel(): void;
 }
 
-/** Edits one language × region opening. Validation mirrors the server; the preview is what Kavya would say for Lenin. */
+/** Edits one language × region opening. Validation mirrors the server; the preview is what Arjun would say for Lenin. */
 export function TemplateEditor({ template, onSave, onCancel }: Props) {
   const id = useId();
   const lang = template.language;

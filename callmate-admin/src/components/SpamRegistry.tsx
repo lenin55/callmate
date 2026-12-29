@@ -81,7 +81,7 @@ export function SpamRegistry() {
       )}
       {deleting && (
         <ConfirmDialog title="Delete this number?" danger confirmLabel="Delete"
-          body={<>Remove <b className="mono">{formatPhone(deleting.number)}</b> from the registry? Kavya will stop treating it as spam for every user. To keep a record, set its status to Cleared instead.</>}
+          body={<>Remove <b className="mono">{formatPhone(deleting.number)}</b> from the registry? Arjun will stop treating it as spam for every user. To keep a record, set its status to Cleared instead.</>}
           onConfirm={async () => { await api.deleteSpamNumber(deleting.id); toast('Number deleted', { icon: 'trash' }); changed(); }}
           onClose={() => setDeleting(null)} />
       )}

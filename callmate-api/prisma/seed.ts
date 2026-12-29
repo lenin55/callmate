@@ -96,7 +96,7 @@ async function seedDemoUser(prisma: PrismaClient, anchor: Date, now: Date) {
         hasAudio: c.kind !== 'spam', audioExpiresAt: c.kind !== 'spam' ? new Date(startedAt.getTime() + 7 * DAY_MS) : null,
         transcriptExpiresAt: new Date(startedAt.getTime() + DEMO_SETTINGS.retentionDays * DAY_MS),
         spamCategory: c.spam?.category ?? null, spamReports: c.spam?.reports ?? null, createdAt: startedAt,
-        transcript: { create: c.transcript.map((l, idx) => ({ idx, who: l.who, name: l.who === 'cm' ? 'Kavya' : c.name, text: l.text, tr: l.tr ?? null })) },
+        transcript: { create: c.transcript.map((l, idx) => ({ idx, who: l.who, name: l.who === 'cm' ? 'Arjun' : c.name, text: l.text, tr: l.tr ?? null })) },
         followUps: { create: (c.followUps ?? []).map((text, idx) => ({ idx, text })) },
       },
     });
@@ -382,7 +382,7 @@ async function seedOtherUsers(prisma: PrismaClient, now: Date) {
             spamCategory: category, spamReports: kind === 'spam' ? 100 + Math.floor(rand() * 900) : null, createdAt: startedAt,
             transcript: {
               create: [
-                { idx: 0, who: 'cm', name: 'Kavya', text: `Hi, I'm Kavya, ${u.name.split(' ')[0]}'s AI assistant from Callmate. This call may be recorded.` },
+                { idx: 0, who: 'cm', name: 'Arjun', text: `Hi, I'm Arjun, ${u.name.split(' ')[0]}'s AI assistant from Callmate. This call may be recorded.` },
                 { idx: 1, who: 'them', name: f.name, text: 'Okay, go ahead.' },
               ],
             },

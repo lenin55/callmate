@@ -1,5 +1,5 @@
 /**
- * New users only: the name the assistant uses when it introduces itself ("Hi, I'm Kavya, <name>'s AI
+ * New users only: the name the assistant uses when it introduces itself ("Hi, I'm Arjun, <name>'s AI
  * assistant…"). Not in the prototype; same visual language as sign-in.
  */
 import { useState } from 'react';

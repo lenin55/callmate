@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 
 const KIND = { out: { label: 'Outbound', icon: 'out' }, in: { label: 'Screened', icon: 'in' }, spam: { label: 'Spam', icon: 'ban' } } as const;
 
-/** Call kind pill: marigold = Kavya called out, teal = screened incoming, danger = spam (prototype `.kpill`). */
+/** Call kind pill: marigold = Arjun called out, teal = screened incoming, danger = spam (prototype `.kpill`). */
 export function KindPill({ kind }: { kind: CallKind }) {
   const k = KIND[kind];
   return <span className={`kpill k-${kind}`}><Icon name={k.icon} size={13} />{k.label}</span>;
